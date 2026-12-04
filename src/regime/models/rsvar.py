@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import inspect
 from pathlib import Path
 from typing import Any
 
@@ -11,7 +12,7 @@ import jax.numpy as jnp
 import numpy as np
 import numpyro
 import numpyro.distributions as dist
-from numpyro.infer import MCMC, NUTS
+from numpyro.infer import MCMC, NUTS, init_to_median
 from scipy.special import logsumexp
 
 from regime.utils.logging import get_logger
@@ -201,7 +202,12 @@ def fit_bayesian_rsvar(
 ) -> dict[str, Any]:
     """Fit Bayesian RS-VAR(1) via NumPyro NUTS and check ArviZ diagnostics."""
     Y_arr = np.asarray(Y_scaled, dtype=float)
-    kernel = NUTS(_rsvar_numpyro_model, target_accept_prob=target_accept_prob, max_tree_depth=8)
+    kernel = NUTS(
+        _rsvar_numpyro_model,
+        target_accept_prob=target_accept_prob,
+        max_tree_depth=8,
+        init_strategy=init_to_median(num_samples=15),
+    )
     mcmc = MCMC(
         kernel,
         num_warmup=num_warmup,
@@ -222,15 +228,13 @@ def fit_bayesian_rsvar(
 
     posterior = mcmc.get_samples(group_by_chain=True)
     log_lik_obs = np.asarray(posterior.pop("log_lik_obs"))
-    idata = az.from_dict(
-        {
-            "posterior": {k: np.asarray(v) for k, v in posterior.items()},
-            "log_likelihood": {"y": log_lik_obs},
-            "sample_stats": {
-                "diverging": np.asarray(mcmc.get_extra_fields(group_by_chain=True)["diverging"]),
-            },
-        }
-    )
+    post_dict = {k: np.asarray(v) for k, v in posterior.items()}
+    ll_dict = {"y": log_lik_obs}
+    ss_dict = {"diverging": np.asarray(mcmc.get_extra_fields(group_by_chain=True)["diverging"])}
+    if "data" in inspect.signature(az.from_dict).parameters:
+        idata = az.from_dict({"posterior": post_dict, "log_likelihood": ll_dict, "sample_stats": ss_dict})
+    else:
+        idata = az.from_dict(posterior=post_dict, log_likelihood=ll_dict, sample_stats=ss_dict)
 
     summary = az.summary(idata, var_names=["c", "sigma", "trans_probs"])
     rhat_col = "r_hat" if "r_hat" in summary.columns else "rhat"

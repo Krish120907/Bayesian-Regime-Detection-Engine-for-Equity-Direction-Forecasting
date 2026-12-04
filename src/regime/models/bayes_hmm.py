@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import inspect
 from pathlib import Path
 from typing import Any
 
@@ -164,15 +165,13 @@ def fit_bayesian_hmm(
 
     posterior = mcmc.get_samples(group_by_chain=True)
     log_lik_obs = np.asarray(posterior.pop("log_lik_obs"))  # (chains, draws, T)
-    idata = az.from_dict(
-        {
-            "posterior": {k: np.asarray(v) for k, v in posterior.items()},
-            "log_likelihood": {"y": log_lik_obs},
-            "sample_stats": {
-                "diverging": np.asarray(mcmc.get_extra_fields(group_by_chain=True)["diverging"]),
-            },
-        }
-    )
+    post_dict = {k: np.asarray(v) for k, v in posterior.items()}
+    ll_dict = {"y": log_lik_obs}
+    ss_dict = {"diverging": np.asarray(mcmc.get_extra_fields(group_by_chain=True)["diverging"])}
+    if "data" in inspect.signature(az.from_dict).parameters:
+        idata = az.from_dict({"posterior": post_dict, "log_likelihood": ll_dict, "sample_stats": ss_dict})
+    else:
+        idata = az.from_dict(posterior=post_dict, log_likelihood=ll_dict, sample_stats=ss_dict)
 
     summary = az.summary(idata, var_names=["mu", "sigma", "trans_probs"])
     rhat_col = "r_hat" if "r_hat" in summary.columns else "rhat"
