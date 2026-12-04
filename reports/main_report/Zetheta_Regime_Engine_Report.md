@@ -12,7 +12,7 @@ All metrics and tables below come strictly from executed pipeline runs on real N
 
 # Data Quality Summary
 
-- Total NSE sessions: **4712** (2007-09-17 to 2026-12-02)
+- Total NSE sessions: **4714** (2007-09-17 to 2026-12-04)
 - Duplicate index dates: **0**
 - Max calendar gap between NSE sessions: **6 days**
 - Coverage check window: **2008-01-01 onward**
@@ -22,7 +22,7 @@ All metrics and tables below come strictly from executed pipeline runs on real N
 | column | coverage_2008_pct | missing_pct_all | outlier_count_15pct | first_valid |
 | --- | --- | --- | --- | --- |
 | nifty50_close | 100.0 | 0.0 | 1 | 2007-09-17 |
-| india_vix_close | 98.642 | 2.865 | 120 | 2008-03-03 |
+| india_vix_close | 98.643 | 2.864 | 120 | 2008-03-03 |
 | usdinr_close | 99.72 | 0.276 | 0 | 2007-09-17 |
 | gilt10y_yield | 100.0 | 0.106 | 0 | 2007-09-24 |
 
@@ -126,11 +126,23 @@ All metrics and tables below come strictly from executed pipeline runs on real N
      2  0.001291    0.006154               24.275753
 
 
-*(Document `rsvar_diagnostics.md` not yet generated.)*
+# Bayesian RS-VAR(1) Diagnostics & IRF Report
+
+- Final Status: **DIAGNOSTICS_FAILED** (K=3, D=3: ['ret_1d', 'rvol_21d', 'breadth_pct_above_50dma'])
+- R-hat max: `8.2500`
+- ESS min: `4.0`
+- Divergences: `72`
+- Max |Risk-Off IRF - Risk-On IRF| on Nifty return: `0.0052` SD
+
+## Staged Retry Log
+- Attempt 1 (K=3, D=4): status=DIAGNOSTICS_FAILED, rhat_max=5.2600, ess_min=4.0, div=272
+- Attempt 2 (K=3, D=3): status=DIAGNOSTICS_FAILED, rhat_max=8.2500, ess_min=4.0, div=72
+
 
 | model | elpd_loo | se_loo | p_loo | elpd_waic | se_waic | p_waic | dse | loo_weight |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| bayes_hmm | 4921.8065 | 37.7387 | 14.4759 | 4921.8574 | 37.7326 | 14.4250 | 0.0000 | 1.0000 |
+| bayes_hmm | 4921.8065 | 37.7387 | 14.4759 | 4921.8574 | 37.7326 | 14.4250 | 0.0000 | 0.5000 |
+| bayes_rsvar | 1073.5350 | 90.0527 | 1579.5539 | -350.5017 | 152.8902 | 3003.5906 | 0.0000 | 0.5000 |
 
 ---
 
@@ -138,19 +150,19 @@ All metrics and tables below come strictly from executed pipeline runs on real N
 
 | model | rps | logloss | brier | ece | rps_skill_persistence | mean_epistemic | mean_aleatoric | status |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| mc_dropout | 0.1173 | 1.3074 | 0.6612 | 0.0961 | -4.2658 | 0.0600 | 1.1981 | UNDERPERFORMED_PERSISTENCE |
-| variational_bnn | 0.1145 | 1.3739 | 0.6760 | 0.1497 | -4.1398 | 0.0417 | 0.9831 | UNDERPERFORMED_PERSISTENCE |
-| deep_ensemble | 0.1107 | 1.2930 | 0.6552 | 0.0878 | -3.9693 | 0.0549 | 1.1590 | UNDERPERFORMED_PERSISTENCE |
+| mc_dropout | 0.1174 | 1.3106 | 0.6624 | 0.0941 | -4.2737 | 0.0600 | 1.1980 | UNDERPERFORMED_PERSISTENCE |
+| variational_bnn | 0.1144 | 1.3743 | 0.6764 | 0.1521 | -4.1411 | 0.0417 | 0.9842 | UNDERPERFORMED_PERSISTENCE |
+| deep_ensemble | 0.1108 | 1.2966 | 0.6568 | 0.0910 | -3.9796 | 0.0549 | 1.1587 | UNDERPERFORMED_PERSISTENCE |
 
 | model | rps | logloss | brier | ece | rps_skill_persistence | mean_epistemic | mean_aleatoric |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| foundation_chronos | 0.1589 | 1.4858 | 0.7497 | 0.0619 | -6.1328 | 0.0866 | 1.2657 |
-| foundation_second | 0.1533 | 1.4090 | 0.7217 | 0.0334 | -5.8843 | 0.0588 | 1.3565 |
+| foundation_chronos | 0.1589 | 1.4858 | 0.7497 | 0.0622 | -6.1393 | 0.0866 | 1.2658 |
+| foundation_second | 0.1534 | 1.4098 | 0.7220 | 0.0337 | -5.8947 | 0.0589 | 1.3565 |
 
 | model | r2_rvol_21d | r2_ret_63d |
 | --- | --- | --- |
-| foundation_chronos | -0.8272 | 0.4077 |
-| foundation_second | 0.1380 | 0.1808 |
+| foundation_chronos | -0.8081 | 0.4165 |
+| foundation_second | 0.1266 | 0.1776 |
 
 ---
 
@@ -160,14 +172,14 @@ All metrics and tables below come strictly from executed pipeline runs on real N
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | ensemble_final | 0.0007 | 0.0093 | 0.0042 | 0.0079 | 0.9687 | -8.9148 | 0.0000 |
 | classical_hmm | 0.0027 | 0.0350 | 0.0157 | 0.0296 | 0.8859 | nan | nan |
-| ensemble_stacking | 0.0027 | 0.0351 | 0.0157 | 0.0296 | 0.8858 | 3.3002 | 0.0010 |
-| ensemble_bma | 0.0068 | 0.1572 | 0.0391 | 0.1401 | 0.7140 | 28.7751 | 0.0000 |
-| bdl_deep_ensemble | 0.1089 | 1.3041 | 0.6632 | 0.0737 | -3.5553 | nan | nan |
-| bdl_mc_dropout | 0.1139 | 1.3032 | 0.6641 | 0.0944 | -3.7625 | nan | nan |
+| ensemble_stacking | 0.0027 | 0.0351 | 0.0157 | 0.0296 | 0.8858 | 3.3058 | 0.0009 |
+| ensemble_bma | 0.0068 | 0.1573 | 0.0391 | 0.1401 | 0.7141 | 28.8524 | 0.0000 |
+| bdl_deep_ensemble | 0.1089 | 1.3062 | 0.6642 | 0.0780 | -3.5528 | nan | nan |
+| bdl_mc_dropout | 0.1138 | 1.3048 | 0.6647 | 0.0929 | -3.7574 | nan | nan |
 | msreg | 0.1331 | 1.3334 | 0.6835 | 0.1863 | -4.5663 | nan | nan |
 | bayes_hmm | 0.1344 | 1.3339 | 0.6873 | 0.1678 | -4.6213 | nan | nan |
-| foundation_second | 0.1488 | 1.3999 | 0.7167 | 0.0188 | -5.2203 | nan | nan |
-| foundation_chronos | 0.1562 | 1.4880 | 0.7537 | 0.0732 | -5.5325 | nan | nan |
+| foundation_second | 0.1487 | 1.3999 | 0.7168 | 0.0198 | -5.2199 | nan | nan |
+| foundation_chronos | 0.1562 | 1.4879 | 0.7537 | 0.0732 | -5.5322 | nan | nan |
 
 ---
 
@@ -262,7 +274,7 @@ All figures, drawdowns, P&L comparisons, and adaptation replays below are comput
 
 | ann_return | ann_vol | sharpe | bh_ann_return | bh_sharpe | information_ratio | tracking_error | max_drawdown | bh_max_drawdown | ann_turnover | total_cost_drag | hit_rate | low_conv_sharpe | dsr | n_trials_logged | pbo |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0.1287 | 0.1439 | 0.8940 | 0.1497 | 0.8152 | -0.4855 | 0.0433 | -0.2988 | -0.3844 | 1.4044 | 0.0165 | 0.5541 | 0.8940 | 0.9812 | 90.0000 | 0.7220 |
+| 0.1287 | 0.1439 | 0.8940 | 0.1497 | 0.8152 | -0.4855 | 0.0433 | -0.2988 | -0.3844 | 1.4044 | 0.0165 | 0.5541 | 0.8940 | 0.9812 | 125.0000 | 0.7220 |
 
 | window | strat_cum_ret | bh_cum_ret | strat_max_dd | bh_max_dd |
 | --- | --- | --- | --- | --- |

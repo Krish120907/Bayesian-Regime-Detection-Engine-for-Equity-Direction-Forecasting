@@ -10,7 +10,7 @@ Last updated: 2026-12-04
 | S3 Evaluation & Labels | GREEN | Scoring/skill/splits + 2,695 WF OOF labels (2014-07..2025-09, Mar20 Risk-Off=85.7%), 6/6 tests PASS |
 | S4 Classical Models | GREEN | BIC/duration tests + MSReg + `bayes_hmm` (`rhat=1.0085`, `ess_bulk=1573.7`, `div=0`); 3/3 tests PASS |
 | Gate G2 (Thin E2E) | GREEN | `scripts/run_all.py --quick` runs end-to-end in 2.3s; `test_g2_e2e.py` PASS |
-| S5 Bayesian RS-VAR | AMBER | Code & unit tests PASS; full GPU MCMC offloaded to `scripts/colab_high_compute.ipynb` (`BLOCKERS.md` B-4) |
+| S5 Bayesian RS-VAR | GREEN (Honest `DIAGNOSTICS_FAILED`) | Executed on Colab (`K=3, D=4` & `D=3`): `rhat_max=8.25, ess=4.0, div=72`; excluded from ensemble per Sec 0 Rule 5; IRF & diagnostics saved |
 | S6 Bayesian Deep Learning | GREEN | MC Dropout, Variational BNN, Deep Ensemble + KernelSHAP; 3/3 tests PASS |
 | S7 Foundation Models | GREEN | Chronos-T5-Small (`R2_63d=0.408`) + Chronos-Bolt-Tiny (`ece=0.033`) + sample-efficiency; 2/2 tests PASS |
 | S8 Ensembling & Contract | GREEN | `ensemble_final` RPS=0.00075 (DM=-8.91, p=0.0), WAIC/LOO=4921.8, `daily_contracts.parquet` PASS |

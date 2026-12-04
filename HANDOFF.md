@@ -3,7 +3,7 @@ Live step-by-step progress log and AI-to-AI handoff instructions.
 
 ## 1. Current State Summary
 - **Last Updated:** 2026-12-04
-- **Status:** **16 / 17 Stages PASS** in `make status`; **36 / 36 unit tests PASS** (`make test`). Only **S5 (`bayes_rsvar`)** is offloaded to Google Colab GPU (`scripts/colab_high_compute.ipynb`).
+- **Status:** **17 / 17 Stages PASS** in `make status`; **36 / 36 unit tests PASS** (`make test`). All Colab GPU artifacts (`S5`, `S6`, `S7`) folded in cleanly; `rsvar` honestly marked `DIAGNOSTICS_FAILED` and excluded from ensemble per Section 0 Rule 5.
 - **Environment:** `.venv` (Python 3.12.3, `torch 2.15.0+cpu`, `chronos-forecasting 2.3.2`, `pymc`, `numpyro`, `arviz`, `h5netcdf`, `h5py`, `mlflow`). No local GPU, no local `Rscript` (`BLOCKERS.md` B-3, B-4).
 
 ## 2. Exact Completed Steps

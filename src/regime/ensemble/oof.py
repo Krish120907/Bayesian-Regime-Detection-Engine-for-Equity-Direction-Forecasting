@@ -39,8 +39,17 @@ def load_aligned_oof(
     files = member_files or DEFAULT_MEMBER_FILES
     prob_cols = [f"prob_{k}" for k in range(5)]
 
+    diag_checks = {
+        "rsvar": PROJECT_ROOT / "reports" / "validation_pack" / "rsvar_diagnostics.md",
+        "bayes_hmm": PROJECT_ROOT / "reports" / "validation_pack" / "bayes_hmm_diagnostics.md",
+    }
     loaded: dict[str, pd.DataFrame] = {}
     for name, fname in files.items():
+        if name in diag_checks and diag_checks[name].exists():
+            txt = diag_checks[name].read_text(encoding="utf-8")
+            if "DIAGNOSTICS_FAILED" in txt and "Final Status: **OK**" not in txt:
+                # Section 0 Rule 5: DIAGNOSTICS_FAILED models may not enter the ensemble
+                continue
         p = base_dir / fname
         if p.exists():
             df = pd.read_parquet(p)
