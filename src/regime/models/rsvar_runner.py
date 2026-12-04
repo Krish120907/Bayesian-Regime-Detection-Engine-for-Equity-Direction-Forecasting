@@ -78,8 +78,8 @@ def run_stage_s5(quick: bool = False, seed: int = 42, version: str = "v1.0.0") -
 
     scaler = WindowScaler()
     Y_dev = scaler.fit_transform(dev_df).to_numpy(dtype=float)
-    # Sample NUTS on recent 500-day dev block (~2 years) for tractable CPU runtime, then filter full dev
-    Y_sample = Y_dev[-500:] if len(Y_dev) > 500 else Y_dev
+    # Sample NUTS on recent 400-day dev block for tractable runtime, then filter full dev
+    Y_sample = Y_dev[-400:] if len(Y_dev) > 400 else Y_dev
 
     # Staged attempts per Section 3.5 & Section 6 retry budget:
     # Start with K=3, D=4 (fast & well-identified), then K=4 or K=5; pick highest converged K
@@ -88,8 +88,8 @@ def run_stage_s5(quick: bool = False, seed: int = 42, version: str = "v1.0.0") -
         stages = [{"n_states": 3, "n_dims": 4, "chains": 2, "warmup": 250, "draws": 250, "ta": 0.95}]
     else:
         stages = [
-            {"n_states": 3, "n_dims": 4, "chains": 4, "warmup": 350, "draws": 450, "ta": 0.95},
-            {"n_states": 3, "n_dims": 3, "chains": 4, "warmup": 400, "draws": 500, "ta": 0.97},
+            {"n_states": 3, "n_dims": 4, "chains": 4, "warmup": 300, "draws": 450, "ta": 0.95},
+            {"n_states": 3, "n_dims": 3, "chains": 4, "warmup": 350, "draws": 450, "ta": 0.97},
         ]
 
     best_res: dict[str, Any] | None = None

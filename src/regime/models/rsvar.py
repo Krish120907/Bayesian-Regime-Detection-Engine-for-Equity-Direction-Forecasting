@@ -201,14 +201,14 @@ def fit_bayesian_rsvar(
 ) -> dict[str, Any]:
     """Fit Bayesian RS-VAR(1) via NumPyro NUTS and check ArviZ diagnostics."""
     Y_arr = np.asarray(Y_scaled, dtype=float)
-    kernel = NUTS(_rsvar_numpyro_model, target_accept_prob=target_accept_prob)
+    kernel = NUTS(_rsvar_numpyro_model, target_accept_prob=target_accept_prob, max_tree_depth=8)
     mcmc = MCMC(
         kernel,
         num_warmup=num_warmup,
         num_samples=num_samples,
         num_chains=num_chains,
         chain_method="sequential",
-        progress_bar=False,
+        progress_bar=True,
     )
     mcmc.run(
         jax.random.PRNGKey(seed),
