@@ -106,12 +106,15 @@ def embed_with_chronos(
 
         pipe = ChronosPipeline.from_pretrained(model_id, device_map=dev_map, torch_dtype=torch.float32)
         embs_list: list[np.ndarray] = []
+        n_batches = (len(windows) + batch_size - 1) // batch_size
         with torch.no_grad():
-            for start in range(0, len(windows), batch_size):
+            for b_idx, start in enumerate(range(0, len(windows), batch_size), start=1):
                 batch = torch.tensor(windows[start : start + batch_size], dtype=torch.float32)
                 emb_b, _ = pipe.embed(batch)  # (B, seq_len, d_model)
                 pooled = emb_b.mean(dim=1).cpu().numpy().astype(np.float32)
                 embs_list.append(pooled)
+                if b_idx % 10 == 0 or b_idx == n_batches:
+                    logger.info("Embedded batch %d/%d (%s)", b_idx, n_batches, dev_map)
         stride_embs = np.vstack(embs_list)
 
     daily_emb = ffill_stride_embeddings(stride_idx, stride_embs, total_len=len(series))
