@@ -78,10 +78,11 @@ def embed_with_chronos(
     stride_idx, windows = extract_rolling_windows(series, window=window, stride=stride)
     logger.info("Embedding %d windows with %s (window=%d, stride=%d)...", len(windows), model_id, window, stride)
 
+    dev_map = "cuda" if torch.cuda.is_available() else "cpu"
     if "bolt" in model_id.lower():
         from chronos import ChronosBoltPipeline
 
-        pipe = ChronosBoltPipeline.from_pretrained(model_id, device_map="cpu", torch_dtype=torch.float32)
+        pipe = ChronosBoltPipeline.from_pretrained(model_id, device_map=dev_map, torch_dtype=torch.float32)
         feats_list: list[np.ndarray] = []
         with torch.no_grad():
             for start in range(0, len(windows), batch_size):
@@ -103,7 +104,7 @@ def embed_with_chronos(
     else:
         from chronos import ChronosPipeline
 
-        pipe = ChronosPipeline.from_pretrained(model_id, device_map="cpu", torch_dtype=torch.float32)
+        pipe = ChronosPipeline.from_pretrained(model_id, device_map=dev_map, torch_dtype=torch.float32)
         embs_list: list[np.ndarray] = []
         with torch.no_grad():
             for start in range(0, len(windows), batch_size):
