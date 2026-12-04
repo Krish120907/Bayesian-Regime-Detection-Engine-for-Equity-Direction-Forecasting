@@ -1,0 +1,6 @@
+regime,count,split_cov,aps_cov,mondrian_cov,aci_cov
+Risk-Off,48,1.0,1.0,1.0,1.0
+Post-Shock,256,1.0,1.0,1.0,1.0
+Transitional,505,1.0,1.0,0.998019801980198,1.0
+Late-Cycle,392,1.0,1.0,1.0,1.0
+Risk-On,709,1.0,1.0,0.9943582510578279,1.0

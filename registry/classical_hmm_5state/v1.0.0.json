@@ -1,0 +1,33 @@
+{
+  "artifact_paths": [
+    "/home/krish/dumbass internship/reports/tables/hmm_bic_comparison.csv",
+    "/home/krish/dumbass internship/reports/tables/hmm_duration_test.csv",
+    "/home/krish/dumbass internship/reports/figures/s4_hmm_durations.png"
+  ],
+  "created_at_utc": "2026-12-04T12:08:33.242446+00:00",
+  "data_snapshot_hash": "d0c5675cfeec1fcabcb40f08617327334dab74f8dff292cae52d40dae7350bd9",
+  "diagnostics": {
+    "ess_min": 0,
+    "n_divergences": 0,
+    "rhat_max": 1.0
+  },
+  "ensemble_weight": null,
+  "git_commit": "f4829a8",
+  "hyperparams": {
+    "n_restarts": 20,
+    "n_states": 5
+  },
+  "metrics": {
+    "brier": 0.014625211079814592,
+    "ece": 0.028011521324746307,
+    "logloss": 0.03301185483087286,
+    "rps": 0.002672710434183642,
+    "rps_skill_persistence": 0.8865033886093794
+  },
+  "mlflow_run_id": "f55ebcec0b4442b79b641c2767548154",
+  "model_name": "classical_hmm_5state",
+  "priors": {},
+  "seed": 42,
+  "status": "OK",
+  "version": "v1.0.0"
+}

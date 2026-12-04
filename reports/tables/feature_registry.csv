@@ -1,0 +1,61 @@
+name,group,description,economic_rationale,regime_informed,release_lag,version
+breadth_pct_pos_1d,breadth,Share of available NSE sector/cap indices with positive 1-day return,Broad participation vs narrow defensive leadership.,Risk-On vs Late-Cycle,0,1.0.0
+breadth_pct_above_20dma,breadth,Share of available NSE sector/cap indices trading above their 20-day SMA,Detects internal market deterioration ahead of headline Nifty breakdown.,Late-Cycle / Transitional,0,1.0.0
+breadth_pct_above_50dma,breadth,Share of available NSE sector/cap indices trading above their 50-day SMA,Medium-term breadth confirmation separating broad rallies from narrow bubbles.,Risk-On vs Late-Cycle,0,1.0.0
+sector_disp_21d,breadth,Cross-sectional std of 21-day returns across NSE sector/cap indices,High dispersion marks rotation/late-cycle; correlation spikes collapse dispersion or spike stress.,Transitional / Late-Cycle,0,1.0.0
+mid_large_spread_5d,capseg,5-day log return spread: Nifty Midcap 50 minus Nifty 50,Fast risk-appetite shift across domestic mid-cap vs flagship large-cap.,Post-Shock / Risk-On vs Risk-Off,0,1.0.0
+mid_large_spread_21d,capseg,21-day log return spread: Nifty Midcap 50 minus Nifty 50,Measures domestic liquidity breadth vs large-cap flight-to-safety.,Late-Cycle / Risk-Off,0,1.0.0
+mid_large_spread_63d,capseg,63-day log return spread: Nifty Midcap 50 minus Nifty 50,Quarterly cap-tier leadership rotation.,Risk-On vs Late-Cycle,0,1.0.0
+next50_large_spread_21d,capseg,21-day log return spread: Nifty Next 50 minus Nifty 50,High-beta large-cap tier relative momentum.,Post-Shock / Risk-On,0,1.0.0
+cap_momentum_z_63d,capseg,63-day causal z-score of 21-day mid-vs-large spread,Detects frothy midcap outperformance (late-cycle) vs violent deleveraging.,Late-Cycle / Risk-Off,0,1.0.0
+fii_5d_sum,flow,5-day cumulative FII flow (or causal proxy),Short-term foreign institutional liquidity impulse.,Risk-Off vs Risk-On,0,1.0.0
+fii_21d_sum,flow,21-day cumulative FII flow (or causal proxy),Monthly foreign institutional positioning wave.,Risk-Off / Transitional / Risk-On,0,1.0.0
+dii_5d_sum,flow,5-day cumulative DII flow (or causal proxy),Domestic institutional dip-buying / SIP absorption during foreign outflows.,Post-Shock / Transitional,0,1.0.0
+flow_balance_21d,flow,21-day net institutional flow balance (FII + DII),Aggregate institutional net demand vs supply.,Risk-On vs Risk-Off,0,1.0.0
+flow_divergence_bool,flow,Indicator (DII_5d > 0) & (FII_5d < 0),Marks Indian structural regime where DII/SIP inflows absorb FII selling.,Post-Shock / Transitional,0,1.0.0
+flow_divergence_cont,flow,Continuous 21-day flow divergence (DII - FII) scaled by rolling std,Intensity of domestic vs foreign institutional tug-of-war.,Transitional / Late-Cycle,0,1.0.0
+fpi_z_60d,flow,60-day causal z-score of 5-day FII flow,Normalised foreign flow extreme detector.,Risk-Off / Post-Shock,0,1.0.0
+absorption_ratio_21d,flow,Kritzman 21-day absorption ratio (PC1 variance share across sector returns),High PC1 dominance indicates systemic coupling / fragility before crashes.,Risk-Off / Late-Cycle,0,1.0.0
+us10y_chg_21d,global,21-day change in US 10-year Treasury yield (lagged 1d),Global discount-rate shock driving EM/Indian FII outflows.,Risk-Off / Late-Cycle,1,1.0.0
+dxy_ret_21d,global,"21-day log return of US Dollar Index (DXY, lagged 1d)",Strong USD tightens global dollar liquidity and pressures EM equities.,Risk-Off vs Risk-On,1,1.0.0
+gold_ret_21d,global,21-day log return of Gold futures (lagged 1d),Safe-haven demand during macro stress and geopolitical uncertainty.,Risk-Off / Transitional,1,1.0.0
+nifty_us10y_corr_63d,global,63-day rolling correlation between Nifty 50 daily return and US 10Y yield change,Sign flip from positive (growth-led) to negative (rate-shock) flags regime shift.,Transitional / Late-Cycle,1,1.0.0
+graph_density,graph,Density of sector correlation graph (edges with rolling 60d corr > 0.35),Measures systemic co-movement tightening across Indian equity sectors.,Risk-Off / Transitional,0,1.0.0
+graph_mean_edge_weight,graph,Mean positive pairwise correlation across sector graph edges,Spikes in crisis regimes when diversification breaks down.,Risk-Off vs Risk-On,0,1.0.0
+graph_spectral_radius,graph,Normalized largest eigenvalue of sector correlation adjacency graph,Dominant systemic coupling factor across NSE sectors.,Risk-Off / Late-Cycle,0,1.0.0
+graph_algebraic_connectivity,graph,Fiedler eigenvalue of normalized sector graph Laplacian,Measures how tightly coupled the least-connected sector cluster is to the market.,Transitional / Risk-Off,0,1.0.0
+gilt10y_level,macro,India 10-year Gilt yield level (PIT-lagged),Long-end sovereign financing cost and inflation expectations.,Late-Cycle / Risk-Off,5,1.0.0
+gilt10y_chg_21d,macro,21-day change in India 10-year Gilt yield,Yield spikes tighten financial conditions and weigh on equity multiples.,Risk-Off / Late-Cycle,5,1.0.0
+gilt10y_chg_63d,macro,63-day change in India 10-year Gilt yield,Quarterly bond-market tightening or easing impulse.,Post-Shock / Late-Cycle,5,1.0.0
+usdinr_ret_5d,macro,5-day log change in USD/INR,Rapid INR depreciation signals capital flight / external risk-off pressure.,Risk-Off,0,1.0.0
+usdinr_ret_21d,macro,21-day log change in USD/INR,Monthly FX trend impacting FII USD-denominated returns and imported inflation.,Risk-Off / Transitional,0,1.0.0
+term_spread_proxy,macro,India 10Y Gilt yield minus policy/repo rate proxy,Yield curve slope reflecting monetary stance and growth expectations.,Post-Shock / Late-Cycle,5,1.0.0
+real_rate_proxy,macro,Policy/repo rate minus PIT-lagged CPI YoY inflation,Real monetary tightness governing domestic liquidity and credit growth.,Late-Cycle / Risk-Off,9,1.0.0
+brent_ret_21d,macro,21-day log return of Brent crude oil,"India is a net oil importer; crude surges pressure CAD, INR, and RBI stance.",Late-Cycle / Risk-Off,0,1.0.0
+cpi_yoy_level,macro,India CPI YoY inflation (PIT-lagged),Inflation regime governing RBI tightening risk.,Late-Cycle,9,1.0.0
+ret_1d,returns,1-day Nifty 50 log return,Captures immediate daily return shocks and directional pressure.,Risk-Off vs Risk-On,0,1.0.0
+ret_5d,returns,5-day (1-week) Nifty 50 log return,Captures short-term selloffs and sharp post-shock rebounds.,Post-Shock vs Risk-Off,0,1.0.0
+ret_21d,returns,21-day (1-month) Nifty 50 log return,Primary monthly equity trend signal separating bull and drawdown phases.,All regimes,0,1.0.0
+ret_63d,returns,63-day (1-quarter) Nifty 50 log return,Intermediate cyclical momentum identifying sustained expansions vs contractions.,Risk-On / Late-Cycle / Risk-Off,0,1.0.0
+ret_126d,returns,126-day (6-month) Nifty 50 log return,Medium-term cycle positioning and late-cycle deceleration detection.,Late-Cycle vs Post-Shock,0,1.0.0
+tda_h0_total_pers,tda,Vietoris-Rips H0 total persistence (MST length across sector correlation metric),Drops sharply during market crashes as cross-sector correlations approach 1.,Risk-Off / Post-Shock,0,1.0.0
+tda_h0_entropy,tda,Persistence entropy of Vietoris-Rips H0 lifetimes,Measures structural homogeneity vs multi-cluster sector dispersion.,Transitional / Late-Cycle,0,1.0.0
+tda_h0_max_lifetime,tda,Maximum H0 persistence lifetime (longest MST bridge across sectors),Tracks the most decoupled sector cluster before systemic synchronisation.,Late-Cycle / Risk-Off,0,1.0.0
+tda_h1_loop_energy,tda,Causal non-tree cycle energy proxy across sector correlation complex,Captures cyclic sector rotation geometry beyond tree structure.,Transitional / Risk-On,0,1.0.0
+price_vs_sma20,trend,Log ratio of Nifty 50 close to 20-day SMA,Measures short-term tactical stretch above/below monthly trend.,Post-Shock / Transitional,0,1.0.0
+price_vs_sma50,trend,Log ratio of Nifty 50 close to 50-day SMA,Identifies medium-term trend breakdowns and recovery crossovers.,Transitional / Risk-Off,0,1.0.0
+price_vs_sma200,trend,Log ratio of Nifty 50 close to 200-day SMA,Structural bull/bear boundary widely tracked by institutional allocators.,Risk-Off vs Risk-On,0,1.0.0
+sma_20_50_spread,trend,Log ratio of 20-day SMA to 50-day SMA,Trend acceleration/deceleration crossover indicator.,Late-Cycle / Post-Shock,0,1.0.0
+drawdown_252d,trend,Trailing 252-day drawdown from rolling peak,Quantifies stress depth; separates deep Risk-Off/Post-Shock from Late-Cycle.,Risk-Off / Post-Shock,0,1.0.0
+vix_level,vix,India VIX level,Forward-looking option-implied Nifty volatility and panic barometer.,Risk-Off / Post-Shock / Risk-On,0,1.0.0
+vix_chg_5d,vix,5-day change in India VIX,Rapid VIX spikes signal acute risk-off transitions; sharp drops signal post-shock relief.,Risk-Off vs Post-Shock,0,1.0.0
+vix_chg_21d,vix,21-day change in India VIX,Monthly implied volatility regime drift.,Transitional / Late-Cycle,0,1.0.0
+vix_z_63d,vix,63-day causal z-score of India VIX,Normalises VIX relative to recent quarterly baseline to flag breakout fear.,Risk-Off / Transitional,0,1.0.0
+vrp_proxy,vix,Variance risk premium proxy (India VIX minus 21d realised vol pct),Positive VRP reflects normal risk pricing; deeply negative VRP marks acute stress.,Risk-Off / Post-Shock,0,1.0.0
+rvol_10d,vol,10-day annualised realized volatility,Fast-reacting stress detector for sudden liquidity/macro shocks.,Risk-Off,0,1.0.0
+rvol_21d,vol,21-day annualised realized volatility,Core monthly volatility state differentiating calm Risk-On vs turbulent regimes.,All regimes,0,1.0.0
+rvol_63d,vol,63-day annualised realized volatility,Quarterly volatility baseline filtering short-lived noise.,Post-Shock / Late-Cycle,0,1.0.0
+rvol_126d,vol,126-day annualised realized volatility,Medium-term volatility anchor for volatility-of-volatility comparisons.,Post-Shock vs Risk-On,0,1.0.0
+vol_ratio_10_63,vol,Ratio of 10-day to 63-day realized volatility,"Volatility term-structure inversion (>1 signals shock onset, <1 post-shock normalisation).",Risk-Off vs Post-Shock,0,1.0.0
+parkinson_vol_21d,vol,21-day Parkinson high-low range volatility,Captures intraday stress and whipsaw often hidden in close-to-close returns.,Risk-Off / Transitional,0,1.0.0
+downside_vol_21d,vol,21-day annualised downside semi-deviation,Isolates left-tail equity losses from upside recovery volatility.,Risk-Off vs Post-Shock,0,1.0.0

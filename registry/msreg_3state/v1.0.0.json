@@ -1,0 +1,29 @@
+{
+  "artifact_paths": [],
+  "created_at_utc": "2026-12-02T14:44:07.607847+00:00",
+  "data_snapshot_hash": "d0c5675cfeec1fcabcb40f08617327334dab74f8dff292cae52d40dae7350bd9",
+  "diagnostics": {
+    "ess_min": 0,
+    "n_divergences": 0,
+    "rhat_max": 1.0
+  },
+  "ensemble_weight": null,
+  "git_commit": "f4829a8",
+  "hyperparams": {
+    "k_regimes": 3,
+    "switching_variance": true
+  },
+  "metrics": {
+    "brier": 0.6697911872791548,
+    "ece": 0.17585278835071988,
+    "logloss": 1.2701371460089108,
+    "rps": 0.1257180888883491,
+    "rps_skill_persistence": -4.338616894983867
+  },
+  "mlflow_run_id": "7a82b59ccc984a1ea9b879c694199fb5",
+  "model_name": "msreg_3state",
+  "priors": {},
+  "seed": 42,
+  "status": "OK",
+  "version": "v1.0.0"
+}

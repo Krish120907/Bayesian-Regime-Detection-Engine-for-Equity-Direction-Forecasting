@@ -1,0 +1,28 @@
+{
+  "artifact_paths": [],
+  "created_at_utc": "2026-12-02T14:39:22.186384+00:00",
+  "data_snapshot_hash": "d0c5675cfeec1fcabcb40f08617327334dab74f8dff292cae52d40dae7350bd9",
+  "diagnostics": {},
+  "ensemble_weight": null,
+  "git_commit": "f4829a8",
+  "hyperparams": {
+    "ens_size": 10,
+    "epochs": 40,
+    "mc_samples": 200
+  },
+  "metrics": {
+    "brier": 0.6612100461749552,
+    "ece": 0.09607774284906147,
+    "logloss": 1.3074006322079939,
+    "mean_aleatoric": 1.1981177244559957,
+    "mean_epistemic": 0.060001340750181174,
+    "rps": 0.11728356144077347,
+    "rps_skill_persistence": -4.265784444857248
+  },
+  "mlflow_run_id": "5e1870451f7c4bbbaf227a0de351a320",
+  "model_name": "bdl_mc_dropout",
+  "priors": {},
+  "seed": 42,
+  "status": "UNDERPERFORMED_PERSISTENCE",
+  "version": "v1.0.0"
+}

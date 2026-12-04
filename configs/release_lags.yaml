@@ -1,0 +1,51 @@
+# Point-in-time release lags in NSE trading days (0 = known at day t EOD close for t+1 action)
+default_daily_lag: 0
+
+columns:
+  # Daily Indian equity & domestic FX/commodity market data (known at IST close)
+  nifty50_open: 0
+  nifty50_high: 0
+  nifty50_low: 0
+  nifty50_close: 0
+  nifty50_volume: 0
+  nifty_next50_close: 0
+  nifty_midcap50_close: 0
+  nifty_100_close: 0
+  india_vix_close: 0
+  usdinr_close: 0
+  brent_close: 0
+  nifty_bank_close: 0
+  nifty_it_close: 0
+  nifty_auto_close: 0
+  nifty_pharma_close: 0
+  nifty_fmcg_close: 0
+  nifty_metal_close: 0
+  nifty_energy_close: 0
+  nifty_realty_close: 0
+  smallcap250_etf_close: 0
+
+  # US/Global close series (US close occurs after IST close -> lag 1 NSE trading day)
+  dxy_close: 1
+  us10y_close: 1
+  gold_close: 1
+
+  # Monthly macro prints lagged conservatively to public release date (in NSE trading days)
+  gilt10y_yield_raw: 5
+  gilt10y_yield: 5
+  tbill3m_yield: 5
+  interbank_rate: 5
+  repo_rate: 5
+  cpi_yoy: 9           # ~12 calendar days after month-end
+  iip_yoy: 30          # ~42 calendar days after month-end
+
+  # Flows (provisional EOD / proxy lagged 1 trading day conservatively)
+  fii_net: 1
+  dii_net: 1
+  fii_flow_proxy: 0    # Derived purely from day-t market observables (lag 0)
+  dii_flow_proxy: 0
+
+  # Explicit flags & masks (known contemporaneously)
+  flow_proxy: 0
+  breadth_proxy: 0
+  gilt10y_is_spliced: 0
+  smallcap_proxy: 0

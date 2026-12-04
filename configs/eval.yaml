@@ -1,0 +1,39 @@
+# Pre-registered Evaluation Protocol (Stage S3)
+# Frozen before inspecting any out-of-sample model results.
+
+regimes:
+  order:
+    - "Risk-Off"
+    - "Post-Shock"
+    - "Transitional"
+    - "Late-Cycle"
+    - "Risk-On"
+  n_regimes: 5
+
+targets:
+  primary: "nowcast_filtered"
+  secondary: "forward_21d"
+  forward_horizon_days: 21
+
+metrics:
+  primary: "rps"
+  tie_break: "logloss"
+  additional:
+    - "brier"
+    - "ece"
+    - "rps_skill_climatology"
+    - "rps_skill_persistence"
+
+splits:
+  label_horizon: 21
+  embargo_days: 10
+  holdout_months: 15         # Final 15 months reserved; touched once in S11 after freeze-v1
+  walk_forward:
+    mode: "expanding"
+    min_train_days: 1512     # ~6 trading years
+    step_days: 63            # Quarterly OOF blocks
+  purged_kfold:
+    n_splits: 5
+
+skill:
+  persistence_eps: 0.01

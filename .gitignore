@@ -1,0 +1,26 @@
+# Environments & Python
+.venv/
+.venv-fm/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Secrets
+.env
+
+# Data & Large Artifacts
+data/
+mlruns/
+mlartifacts/
+*.db
+models/artifacts/
+submission/
+
+# OS / Editor
+*:Zone.Identifier
+.DS_Store
+.ipynb_checkpoints/

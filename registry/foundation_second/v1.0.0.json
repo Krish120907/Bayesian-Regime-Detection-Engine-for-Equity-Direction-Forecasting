@@ -1,0 +1,27 @@
+{
+  "artifact_paths": [],
+  "created_at_utc": "2026-12-04T11:41:22.422662+00:00",
+  "data_snapshot_hash": "d0c5675cfeec1fcabcb40f08617327334dab74f8dff292cae52d40dae7350bd9",
+  "diagnostics": {},
+  "ensemble_weight": null,
+  "git_commit": "f4829a8",
+  "hyperparams": {
+    "pca_dims": 32,
+    "stride": 5
+  },
+  "metrics": {
+    "brier": 0.7216615515657677,
+    "ece": 0.033415420193835504,
+    "logloss": 1.4089810866622967,
+    "mean_aleatoric": 1.3564531252652239,
+    "mean_epistemic": 0.0588349015193068,
+    "rps": 0.1533329174269831,
+    "rps_skill_persistence": -5.8843244658743
+  },
+  "mlflow_run_id": "43b439e23e70478b9fe830292461c865",
+  "model_name": "foundation_second",
+  "priors": {},
+  "seed": 42,
+  "status": "OK",
+  "version": "v1.0.0"
+}

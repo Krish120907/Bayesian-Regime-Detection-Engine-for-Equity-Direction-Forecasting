@@ -1,0 +1,23 @@
+# Feature engineering configuration (Stage S2)
+min_feature_count: 35
+max_nan_fraction_post_warmup: 0.02
+warmup_days: 252
+
+windows:
+  returns: [1, 5, 21, 63, 126]
+  vol: [10, 21, 63, 126]
+  trend: [20, 50, 200]
+  vix: [5, 21, 63]
+  flow: [5, 21, 63]
+  macro: [21, 63]
+
+tda:
+  window: 60
+  stride: 5
+  max_dim: 1
+
+graph:
+  window: 60
+  corr_threshold: 0.35
+  use_gnn_embedding: false   # Start with deterministic causal graph stats; enable GCN if needed
+  embedding_dim: 8

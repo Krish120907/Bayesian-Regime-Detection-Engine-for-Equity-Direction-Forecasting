@@ -1,0 +1,51 @@
+# Model hyperparameters & priors (Stages S4-S7)
+seed: 42
+
+hmm:
+  n_states: 5
+  candidate_states: [3, 5, 7]
+  n_restarts: 20
+  covariance_type: "diag"
+  max_iter: 300
+  tol: 1.0e-4
+
+msreg:
+  k_regimes: 3
+  switching_variance: true
+
+bayes_hmm:
+  n_states: 5
+  dirichlet_diag: 10.0
+  dirichlet_off_diag: 1.0
+  mu_prior_sd: 0.02
+  sigma_prior_sd: 0.03
+  chains: 4
+  draws: 1000
+  tune: 1000
+  target_accept: 0.95
+  refit_step_days: 252
+
+rsvar:
+  n_states: 5
+  lkj_eta: 2.0
+  a_prior_sd: 0.2
+  chains: 4
+  warmup: 1500
+  draws: 1500
+  target_accept: 0.95
+
+bdl:
+  dropout_rate: 0.25
+  mc_samples: 200
+  ensemble_size: 10
+  hidden_dims: [64, 32]
+  epochs: 40
+  batch_size: 64
+  lr: 1.0e-3
+  val_frac: 0.15
+
+foundation:
+  window: 252
+  stride: 5
+  pca_dims: 32
+  chronos_model: "amazon/chronos-t5-small"

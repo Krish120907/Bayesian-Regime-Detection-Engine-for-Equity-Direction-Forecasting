@@ -1,0 +1,27 @@
+{
+  "artifact_paths": [],
+  "created_at_utc": "2026-12-04T11:41:09.298101+00:00",
+  "data_snapshot_hash": "d0c5675cfeec1fcabcb40f08617327334dab74f8dff292cae52d40dae7350bd9",
+  "diagnostics": {},
+  "ensemble_weight": null,
+  "git_commit": "f4829a8",
+  "hyperparams": {
+    "pca_dims": 32,
+    "stride": 5
+  },
+  "metrics": {
+    "brier": 0.7496915477444249,
+    "ece": 0.06190228482530297,
+    "logloss": 1.4858420967563852,
+    "mean_aleatoric": 1.2657017672448267,
+    "mean_epistemic": 0.0866121057343024,
+    "rps": 0.15886712583326607,
+    "rps_skill_persistence": -6.132798746348119
+  },
+  "mlflow_run_id": "e776c0549ef549beb14e7fe2d4fea2ee",
+  "model_name": "foundation_chronos",
+  "priors": {},
+  "seed": 42,
+  "status": "OK",
+  "version": "v1.0.0"
+}

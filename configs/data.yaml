@@ -1,0 +1,46 @@
+# Data ingestion & verification configuration (Stage S1)
+# Verified against Yahoo Finance and FRED on 2026-12-02
+start_date: "2007-01-01"
+coverage_check_start: "2008-01-01"
+min_required_coverage: 0.95
+
+# Verified Yahoo Finance tickers
+tickers:
+  nifty50: "^NSEI"
+  nifty_next50: "^NSMIDCP"
+  nifty_midcap50: "^NSEMDCP50"
+  nifty_100: "^CNX100"
+  india_vix: "^INDIAVIX"
+  usdinr: "INR=X"
+  brent: "BZ=F"
+  dxy: "DX-Y.NYB"
+  us10y: "^TNX"
+  gold: "GC=F"
+  nifty_bank: "^NSEBANK"
+  nifty_it: "^CNXIT"
+  nifty_auto: "^CNXAUTO"
+  nifty_pharma: "^CNXPHARMA"
+  nifty_fmcg: "^CNXFMCG"
+  nifty_metal: "^CNXMETAL"
+  nifty_energy: "^CNXENERGY"
+  nifty_realty: "^CNXREALTY"
+  smallcap250_etf: "HDFCSML250.NS"
+
+# Verified FRED macro series IDs
+fred_series:
+  gilt10y_oecd: "INDIRLTLT01STM"
+  tbill3m_oecd: "INDIR3TIB01STM"
+  interbank_rate: "IRSTCI01INM156N"
+  policy_rate: "IRSTCB01INM156N"
+  cpi_index: "INDCPIALLMINMEI"
+  iip_index: "INDPROINDMISMEI"
+
+required_columns:
+  - nifty50_close
+  - india_vix_close
+  - usdinr_close
+  - gilt10y_yield
+
+quality:
+  outlier_abs_return_threshold: 0.15
+  stale_run_threshold: 5
